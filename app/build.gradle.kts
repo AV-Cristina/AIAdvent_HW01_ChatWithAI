@@ -29,8 +29,8 @@ android {
             }
         }
 
-        val key = localProperties.getProperty("OPENAI_API_KEY") ?: ""
-        buildConfigField("String", "OPENAI_API_KEY", "\"$key\"")
+        val key = localProperties.getProperty("DEEPSEEK_API_KEY") ?: ""
+        buildConfigField("String", "DEEPSEEK_API_KEY", "\"$key\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

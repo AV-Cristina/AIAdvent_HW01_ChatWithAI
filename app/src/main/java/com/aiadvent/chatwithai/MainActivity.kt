@@ -1,10 +1,14 @@
 package com.aiadvent.chatwithai
 
 import android.os.Bundle
-import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.viewModels
+import androidx.core.view.isVisible
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.aiadvent.chatwithai.databinding.ActivityMainBinding
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
@@ -22,13 +26,21 @@ class MainActivity : AppCompatActivity() {
             viewModel.sendQuestion(question)
         }
 
-        viewModel.response.observe(this) {
-            binding.responseText.text = it
-        }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
 
-        viewModel.loading.observe(this) {
-            binding.progressBar.visibility =
-                if (it) View.VISIBLE else View.GONE
+                launch {
+                    viewModel.response.collect {
+                        binding.responseText.text = it
+                    }
+                }
+
+                launch {
+                    viewModel.loading.collect {
+                        binding.progressBar.isVisible = it
+                    }
+                }
+            }
         }
     }
 }

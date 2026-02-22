@@ -24,9 +24,9 @@ class ChatRepository {
         // Добавляем сообщение пользователя
         chatHistory.add(Message("user", question))
 
-        // Ограничиваем историю (последние 4 сообщения + system)
-        val trimmedHistory = if (chatHistory.size > 5) {
-            listOf(chatHistory.first()) + chatHistory.takeLast(4)
+        // Ограничиваем историю (последние 5 сообщения + system)
+        val trimmedHistory = if (chatHistory.size > 6) {
+            listOf(chatHistory.first()) + chatHistory.takeLast(5)
         } else {
             chatHistory
         }
