@@ -9,11 +9,11 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
 
-    private const val BASE_URL = "https://api.openai.com/v1/"
+    private const val BASE_URL = "https://api.deepseek.com/v1/"
 
     private val authInterceptor = Interceptor { chain ->
         val request = chain.request().newBuilder()
-            .addHeader("Authorization", "Bearer ${BuildConfig.OPENAI_API_KEY}")
+            .addHeader("Authorization", "Bearer ${BuildConfig.DEEPSEEK_API_KEY}")
             .addHeader("Content-Type", "application/json")
             .build()
 
@@ -29,10 +29,10 @@ object RetrofitClient {
         .addInterceptor(logging)
         .build()
 
-    val api: OpenAiApi = Retrofit.Builder()
+    val api: DeepSeekApi = Retrofit.Builder()
         .baseUrl(BASE_URL)
         .client(client)
         .addConverterFactory(GsonConverterFactory.create())
         .build()
-        .create(OpenAiApi::class.java)
+        .create(DeepSeekApi::class.java)
 }

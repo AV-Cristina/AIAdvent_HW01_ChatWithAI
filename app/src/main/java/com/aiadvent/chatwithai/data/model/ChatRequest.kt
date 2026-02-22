@@ -1,7 +1,7 @@
 package com.aiadvent.chatwithai.data.model
 
 data class ChatRequest(
-    val model: String = "gpt-4o-mini",
+    val model: String = "deepseek-chat",
     val messages: List<Message>,
     val max_tokens: Int = 200
 )
